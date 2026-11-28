@@ -1,13 +1,17 @@
-// Product data: edit this list to change the catalog. Add an `image` path (e.g. "img/lamp.jpg") to show a real photo.
+// Product data (dummy). Edit this list to change the catalog.
+// To use a real photo, put it in img/ and change `image` (e.g. "img/family-portrait.jpg").
 const PRODUCTS = [
-  { id: "p1", name: "Engraved Family Portrait",       price: 79.99, cat: "Portraits", color: "#5a3a26", stock: true },
-  { id: "p2", name: "Pet Portrait on Wood",           price: 69.99, cat: "Portraits", color: "#7a4a2e", stock: true },
-  { id: "p3", name: "Couple Portrait (Acrylic)",      price: 89.99, cat: "Portraits", color: "#8a6a3a", stock: false },
-  { id: "k1", name: "Name Engraved Key Chain",        price: 14.99, cat: "Personalised Key Chains", color: "#9c3b2a", stock: true },
-  { id: "k2", name: "Photo Key Chain",                price: 19.99, cat: "Personalised Key Chains", color: "#b3532f", stock: true },
-  { id: "k3", name: "Couple Initials Key Chain Set",  price: 24.99, cat: "Personalised Key Chains", color: "#6b5a3c", stock: true },
-  { id: "b1", name: "Custom Bobblehead (Single)",     price: 59.99, cat: "Personalised Bobbleheads", color: "#4a3a2c", stock: true },
-  { id: "b2", name: "Custom Bobblehead (Couple)",     price: 99.99, cat: "Personalised Bobbleheads", color: "#3d2a1d", stock: true }
+  { id: "p1", name: "Engraved Family Portrait",       price: 79.99, cat: "Portraits", image: "img/products/portrait-family.svg", stock: true },
+  { id: "p2", name: "Pet Portrait on Wood",           price: 69.99, cat: "Portraits", image: "img/products/portrait-pet.svg", stock: true },
+  { id: "p3", name: "Couple Portrait (LED Acrylic)",  price: 89.99, cat: "Portraits", image: "img/products/portrait-couple.svg", stock: false },
+  { id: "k1", name: "Name Engraved Key Chain",        price: 14.99, cat: "Personalised Key Chains", image: "img/products/keychain-name.svg", stock: true },
+  { id: "k2", name: "Photo Key Chain",                price: 19.99, cat: "Personalised Key Chains", image: "img/products/keychain-photo.svg", stock: true },
+  { id: "k3", name: "Couple Initials Key Chain Set",  price: 24.99, cat: "Personalised Key Chains", image: "img/products/keychain-couple.svg", stock: true },
+  { id: "b1", name: "Custom Bobblehead (Single)",     price: 59.99, cat: "Personalised Bobbleheads", image: "img/products/bobblehead-single.svg", stock: true },
+  { id: "b2", name: "Custom Bobblehead (Couple)",     price: 99.99, cat: "Personalised Bobbleheads", image: "img/products/bobblehead-couple.svg", stock: true },
+  { id: "e1", name: "Engraved Wooden Drop Earrings",  price: 29.99, cat: "Earrings", image: "img/products/earrings-drop.svg", stock: true },
+  { id: "e2", name: "Acrylic Hoop Earrings",          price: 24.99, cat: "Earrings", image: "img/products/earrings-hoop.svg", stock: true },
+  { id: "e3", name: "Geometric Laser Cut Earrings",   price: 27.99, cat: "Earrings", image: "img/products/earrings-geo.svg", stock: true }
 ];
 
 const $ = (s) => document.querySelector(s);
@@ -27,9 +31,7 @@ function renderGrid() {
   const list = PRODUCTS.filter(p => filter === "all" || p.cat === filter);
   $("#grid").innerHTML = list.map(p => `
     <li class="card">
-      <div class="thumb" style="background:linear-gradient(145deg,${p.color},#241a14)" role="img" aria-label="${p.name} placeholder image">
-        ${p.image ? `<img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:.5rem">` : p.name[0]}
-      </div>
+      <div class="thumb"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
       <h3>${p.name}</h3>
       <p class="price">${money(p.price)} ${p.stock ? "" : '<span class="soldout">· Sold out</span>'}</p>
       <button class="add" data-id="${p.id}" ${p.stock ? "" : "disabled"}>${p.stock ? "Add to cart" : "Sold out"}</button>
@@ -59,7 +61,8 @@ document.addEventListener("click", (e) => {
   if (t.classList.contains("add")) { cart[t.dataset.id] = (cart[t.dataset.id] || 0) + 1; save(); renderCart(); drawer(true); }
   if (t.dataset.inc) { cart[t.dataset.inc]++; save(); renderCart(); }
   if (t.dataset.dec) { cart[t.dataset.dec]--; save(); renderCart(); }
-  if (t.dataset.filter) { filter = t.dataset.filter; renderFilters(); renderGrid(); }
+  const f = t.closest("[data-filter]");
+  if (f) { filter = f.dataset.filter; renderFilters(); renderGrid(); }
   if (t.id === "cartOpen") drawer(true);
   if (t.id === "cartClose" || t.id === "scrim" || t.id === "shopMore") drawer(false);
   if (t.id === "checkout") alert("This is a demo clone. Connect a payment provider (e.g. Stripe Payment Links) to take real orders.");

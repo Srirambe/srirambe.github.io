@@ -1,12 +1,12 @@
 # OzKalaCreations website
 
-A laser engraving and personalised printing business. No build step and no dependencies.
+Static website (HTML, CSS, JavaScript) for OzKalaCreations, a laser engraving and custom printing business. No build step and no dependencies.
 
 **Sections:** announcement bar, header nav, hero, product grid with category filter, cart drawer, about, custom order call-out, FAQ, newsletter, footer.
 
-**Categories:** Portraits, Personalised Key Chains, Personalised Bobbleheads, and Catalog (all products).
+**Categories:** Portraits, Personalised Key Chains, Personalised Bobbleheads, Earrings, and Catalog (all products).
 
-All products, prices, FAQ answers and the contact email are dummy data. Product images are placeholders for now.
+All products, prices, FAQ answers and the contact email are dummy data. Product images in `img/products/` are illustrated placeholders (SVG) to be replaced with real or AI-generated product photos later.
 
 ## Open in VS Code
 1. Unzip, then **File → Open Folder…** and choose `ozkala-creations`.
@@ -17,12 +17,16 @@ All products, prices, FAQ answers and the contact email are dummy data. Product 
 index.html   page markup and copy
 styles.css   colours (CSS variables at top), layout, responsive rules
 script.js    product data, filters, cart, newsletter demo
-img/         logo.jpg and (later) product photos
+img/         logo.jpg, hero.svg and products/ (placeholder product images)
 ```
 
 ## Replace placeholders with real images
-1. Put product photos in `img/` (e.g. `img/family-portrait.jpg`).
-2. In `script.js`, add `image: "img/family-portrait.jpg"` to the product in the `PRODUCTS` array.
+1. Put product photos in `img/products/` (e.g. `family-portrait.jpg`, square images look best).
+2. In `script.js`, change the product's `image:` value in the `PRODUCTS` array to the new path.
+3. The category tiles near the top of `index.html` use the same files, so update those `<img src>` paths too.
+
+## Colours and font
+Palette variables are at the top of `styles.css` (ink black from the logo, laser ember red, birch wood, warm paper). The font is Poppins, loaded from Google Fonts.
 
 ## Replace dummy data
 - Products and prices: `PRODUCTS` array in `script.js`.
