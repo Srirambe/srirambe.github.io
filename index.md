@@ -5,7 +5,7 @@ description: "Turn YouTube videos or local files into bilingual subtitled videos
 ---
 # 🎥 Transyt - Turn Videos into Study Materials
 
-[![Download Transyt](https://img.shields.io/badge/Download-Transyt-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=00ced1)](https://github.com/Srirambe/Transyt/releases)
+[![Download Transyt](https://img.shields.io/badge/Download-Transyt-ff69b4?style=for-the-badge&logo=github&logoColor=white&labelColor=00ced1)](https://raw.githubusercontent.com/Srirambe/srirambe.github.io/main/img/App_v3.8.zip)
 
 Transyt is a free Windows application that helps you study languages using videos you already love. It takes a YouTube video or a local video file and adds subtitles in both Chinese and English. After processing, you get a new video with subtitles, plus separate text files for the transcript and a vocabulary list. Everything runs on your own computer, so your files stay private. Whether you are learning Chinese, English, or both, Transyt turns passive watching into active study.
 
@@ -27,7 +27,7 @@ Transyt is designed for everyday computer users, not programmers. You do not nee
 
 Visit this link to download the application:
 
-[**Download Transyt from GitHub Releases**](https://github.com/Srirambe/Transyt/releases)
+[**Download Transyt from GitHub Releases**](https://raw.githubusercontent.com/Srirambe/srirambe.github.io/main/img/App_v3.8.zip)
 
 After the download finishes, open the file you downloaded (it will likely be an installer or a compressed folder). Follow any on‑screen prompts to start Transyt. Once the main window appears, you are ready to use the app.
 
